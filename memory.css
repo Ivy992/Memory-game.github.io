@@ -1,0 +1,92 @@
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:24px;background:#fafafa}
+main{width:100%;max-width:1100px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.back-link{font-size:14px;color:#333;text-decoration:none}
+.controls{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;margin-bottom:24px;min-height:120px}
+.add-btn{width:60px;height:60px;border-radius:50%;font-size:32px;font-weight:700;border:none;background:#000;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.status-line{font-weight:700}
+#pairArea{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.pair-row{display:flex;gap:8px;align-items:center}
+.card-input{flex:1;padding:10px;border:1px solid #ccc;border-radius:6px}
+.card-input.duplicate{border-bottom:3px solid #d32f2f;box-shadow:0 2px 6px rgba(211,47,47,0.12) inset}
+.finish{background:#007bff;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer}
+.finish[disabled]{background:#bbb;cursor:not-allowed}
+.hidden{display:none}
+#gamesList{margin-top:18px}
+#savedGames{list-style:none;padding:0;margin:0}
+
+/* saved games: narrow left-aligned column */
+#gamesList{max-width:380px}
+#savedGames{max-width:360px;margin:0}
+.play-btn{background:#1e88e5;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer}
+.exit-btn{background:#d32f2f;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;margin-right:auto}
+#play-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;position:relative}
+#boardArea{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:12px}
+.card{width:100%;aspect-ratio:1;cursor:pointer;background:#000;border-radius:6px;display:flex;align-items:center;justify-content:center;position:relative}
+.card-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.card-face{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:6px;position:absolute}
+.card-back{background:#000;color:#fff;width:100%;height:100%;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;border-radius:6px}
+.card-back .logo{width:60px;height:60px;background-size:contain;background-repeat:no-repeat;background-position:center;background-image:url('rotem-logo.jpg')}
+.card-front{background:#fff;border:2px solid #ddd;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;border-radius:6px;display:none}
+.card.mismatch .card-back{box-shadow:0 0 12px rgba(255,0,0,0.8),inset 0 0 12px rgba(255,0,0,0.5)}
+.card.mismatch .card-front{box-shadow:0 0 12px rgba(255,0,0,0.8),inset 0 0 12px rgba(255,0,0,0.5)}
+.card.matched .card-back{box-shadow:0 0 12px rgba(0,200,83,0.8),inset 0 0 12px rgba(0,200,83,0.5)}
+.card.matched .card-front{box-shadow:0 0 12px rgba(0,200,83,0.8),inset 0 0 12px rgba(0,200,83,0.5)}
+.card.flipped .card-front{display:flex}
+.card.flipped .card-back{display:none}
+.card.mismatch{animation:shake 0.5s}
+@keyframes shake{0%,100%{transform:translateX(0);}10%{transform:translateX(-4px);}20%{transform:translateX(4px);}30%{transform:translateX(-4px);}40%{transform:translateX(4px);}50%{transform:translateX(-4px);}60%{transform:translateX(4px);}70%{transform:translateX(-4px);}80%{transform:translateX(4px);}90%{transform:translateX(-4px);}}
+.message{height:48px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;position:absolute;left:50%;transform:translateX(-50%);padding:4px 12px}
+.message.pair{color:#00c853;text-shadow:0 0 12px rgba(0,200,83,0.7)}
+.message.mismatch{color:#ff4d4d;text-shadow:0 0 12px rgba(255,77,77,0.7)}
+.game-over{font-size:28px;font-weight:800;text-align:center;margin-top:12px}
+.game-item-wrapper{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 8px}
+.game-item{background:#111;color:#fff;padding:8px 12px;border-radius:6px;cursor:pointer;user-select:none;flex:1;max-width:none}
+.game-menu-btn{background:none;border:none;color:#000;cursor:pointer;font-size:20px;padding:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.context-menu{position:absolute;background:#222;border:1px solid #555;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.3);z-index:100;min-width:150px}
+.context-menu.hidden{display:none}
+.menu-item{padding:8px 12px;cursor:pointer;color:#fff;border-bottom:1px solid #444}
+.menu-item:last-child{border-bottom:none}
+.menu-item:hover{background:#333}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:101}
+.modal.hidden{display:none}
+.modal-content{background:#fff;padding:20px;border-radius:8px;max-width:500px;max-height:80vh;overflow-y:auto}
+.modal-content h3{margin-top:0}
+.delete-confirm{text-align:center}
+.delete-buttons{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.btn-cancel{background:#999;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer}
+.btn-delete{background:#d32f2f;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer}
+.btn-close{background:#007bff;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;margin-top:12px}
+.edit-pair-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.edit-pair-row input{flex:1;padding:6px;border:1px solid #ccc;border-radius:4px}
+.edit-pair-row button{background:#007bff;color:#fff;border:none;padding:6px 10px;border-radius:4px;cursor:pointer}
+@media(max-width:700px){#boardArea{grid-template-columns:repeat(5,1fr)}}
+
+/* Tortoise stroll animation */
+.turtle-wrap{position:fixed;left:8px;bottom:8px;z-index:9999;pointer-events:none}
+.turtle{width:64px;height:64px;display:block;pointer-events:auto;cursor:default}
+.turtle svg{width:100%;height:100%;display:block}
+@keyframes turtle-stroll{
+	/* roam across the full viewport (left/right and top/bottom) */
+	0%{transform:translate(0,80vh) rotate(0)}
+	10%{transform:translate(18vw,50vh) rotate(-10deg)}
+	25%{transform:translate(40vw,12vh) rotate(6deg)}
+	40%{transform:translate(70vw,30vh) rotate(-6deg)}
+	55%{transform:translate(85vw,65vh) rotate(4deg)}
+	70%{transform:translate(60vw,88vh) rotate(10deg)}
+	85%{transform:translate(30vw,50vh) rotate(-8deg)}
+	100%{transform:translate(0,80vh) rotate(0)}
+}
+.turtle-anim{position:fixed;left:0;top:0;width:64px;height:64px;animation:turtle-stroll 24s linear infinite}
+.turtle-wrap .turtle-controls{position:absolute;right:100%;bottom:0;margin-right:8px;pointer-events:auto}
+.turtle-toggle{background:#fff;border:1px solid #ccc;padding:6px;border-radius:6px;cursor:pointer;font-size:12px}
+.turtle-anim:hover{animation-play-state:paused}
+
+/* Name input panel (middle-right) */
+#name-panel{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:10000;pointer-events:auto;background:rgba(255,255,255,0.95);border:1px solid #ddd;padding:8px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.08);min-width:180px}
+#name-panel label{display:block;font-size:12px;color:#333;font-weight:700;margin-bottom:6px}
+#name-panel input{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px}
+
+/* Floating name above the tortoise (moves with tortoise) */
+.turtle-name{position:absolute;left:50%;transform:translateX(-50%);bottom:110%;white-space:nowrap;background:rgba(255,255,255,0.95);padding:4px 8px;border-radius:6px;border:1px solid rgba(0,0,0,0.08);font-weight:700;font-size:13px;box-shadow:0 6px 12px rgba(0,0,0,0.12);pointer-events:none}
